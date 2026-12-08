@@ -32,10 +32,8 @@ const coreGates = [
 <section class="relative py-20 sm:py-24 tech-grid border-b border-[#202534]" id="hero">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
     
-    <!-- Main Row: Left Portrait (no box container), Right Caption (Typewriting) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       
-      <!-- Left Column: Portrait directly on page layout (5 cols) -->
       <div class="lg:col-span-5 flex flex-col items-center lg:items-start justify-center hero-portrait">
         <canvas 
           id="ascii-akin" 
@@ -45,13 +43,11 @@ const coreGates = [
         ></canvas>
       </div>
 
-      <!-- Right Column: Caption with Typewriting Animation (7 cols) -->
       <div class="lg:col-span-7 space-y-5 hero-caption">
         <div class="font-mono text-xs text-cyan-400 tracking-widest font-semibold uppercase">
           // PROFILE
         </div>
 
-        <!-- Headline with Role Cipher Shuffle -->
         <div class="space-y-2">
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight font-sans">
             I'm <span class="text-white">Ainul Yaqin</span>
@@ -63,10 +59,9 @@ const coreGates = [
           </div>
         </div>
 
-        <!-- Typewriter Container for Specialization -->
         <div class="min-h-18.75 sm:min-h-16.25 flex items-start">
           <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed font-sans" id="typewriter-target">
-            Specializing in low-latency distributed backends, web performance rendering, real-time spatial analytics, and production-grade generative AI pipelines.<span class="inline-block text-cyan-400 font-mono ml-0.5 animate-pulse">█</span>
+            I build distributed backends, spatial applications, and AI tools for production.<span class="inline-block text-cyan-400 font-mono ml-0.5 animate-pulse">█</span>
           </p>
         </div>
         <!-- Location & Core Architecture Sticky Gate Marquee -->
@@ -165,7 +160,7 @@ const coreGates = [
     const target = document.getElementById("typewriter-target");
     if (!target) return;
 
-    const fullText = "Specializing in low-latency distributed backends, web performance rendering, real-time spatial analytics, and production-grade generative AI pipelines.";
+    const fullText = "I build distributed backends, spatial applications, and AI tools for production.";
     let charIndex = 0;
 
     target.innerHTML = '<span class="inline-block text-cyan-400 font-mono ml-0.5 animate-pulse">█</span>';
