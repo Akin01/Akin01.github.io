@@ -20,6 +20,21 @@ interface Project {
 
 const projects: Project[] = [
   {
+    id: "wasche",
+    title: "Wasche",
+    badge: "OPEN SOURCE // MCP",
+    badgeType: "package",
+    category: "systems",
+    lang: "Rust / SolidJS",
+    description: "WhatsApp MCP server with a web dashboard for managing accounts, chats, contacts, and broadcast campaigns.",
+    architectureHighlight: "A shared Rust daemon manages WhatsApp connections and scheduled campaigns, with SQLite storage and an embedded SolidJS dashboard.",
+    tags: ["Rust", "MCP", "SQLite", "SolidJS", "WhatsApp"],
+    githubUrl: "https://github.com/Akin01/wasche",
+    metrics: "MCP Server // Background Scheduler",
+    angle: 2.5,
+    image: "https://raw.githubusercontent.com/Akin01/wasche/HEAD/dashboard/public/wasche.png"
+  },
+  {
     id: "pfrsim",
     title: "pfrsim (Peatland Fire Simulator)",
     badge: "GITHUB PINNED // AI & SPATIAL",
@@ -354,6 +369,18 @@ const projects: Project[] = [
   import { gsap } from 'gsap';
 
   const projectsData = [
+    {
+      id: "wasche",
+      title: "Wasche",
+      badge: "OPEN SOURCE // MCP",
+      badgeType: "package",
+      lang: "Rust / SolidJS",
+      description: "WhatsApp MCP server with a web dashboard for managing accounts, chats, contacts, and broadcast campaigns.",
+      architectureHighlight: "A shared Rust daemon manages WhatsApp connections and scheduled campaigns, with SQLite storage and an embedded SolidJS dashboard.",
+      tags: ["Rust", "MCP", "SQLite", "SolidJS", "WhatsApp"],
+      githubUrl: "https://github.com/Akin01/wasche",
+      metrics: "MCP Server // Background Scheduler"
+    },
     {
       id: "pfrsim",
       title: "pfrsim (Peatland Fire Simulator)",
