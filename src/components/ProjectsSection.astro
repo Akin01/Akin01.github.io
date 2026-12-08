@@ -42,11 +42,11 @@ const projects: Project[] = [
     badgeType: "production",
     category: "spatial",
     lang: "TypeScript / WebGL",
-    description: "Spatial analytics platform for real-time flood monitoring and disaster response for Aceh Province. Engineered optimistic rendering by moving heavy spatial geo-computation to Web Workers and rendering dynamic inundation vectors via WebGL at 60 FPS.",
-    architectureHighlight: "Zero DOM jank: CPU-intensive topological polygons calculated in background Web Workers while MapLibre GL renders at a steady 60 FPS.",
+    description: "Flood monitoring and disaster response platform for Aceh Province. Spatial calculations run in Web Workers, with inundation data rendered using WebGL.",
+    architectureHighlight: "MapLibre GL renders flood data while Web Workers handle spatial calculations.",
     tags: ["MapLibre GL", "WebGL", "Web Workers", "Spatial Analytics", "WebSockets"],
     liveUrl: "https://tanggapi.acehprov.go.id",
-    metrics: "60 FPS WebGL // Real-Time Alert",
+    metrics: "WebGL // Real-Time Alerts",
     angle: 3.2,
     image: "/project_tanggapi_aceh.webp"
   },
@@ -58,8 +58,8 @@ const projects: Project[] = [
     category: "systems",
     lang: "TypeScript",
     stars: 16,
-    description: "High-performance JSX email template engine for the SolidJS ecosystem. Engineered for ultra-fast compilation speeds and bulletproof cross-client rendering consistency across Outlook, Gmail, Apple Mail, and mobile clients.",
-    architectureHighlight: "Zero-runtime JSX template compilation generating normalized HTML compliant with fragile legacy email rendering engines.",
+    description: "JSX email template engine for SolidJS, generating HTML for email clients including Outlook, Gmail, and Apple Mail.",
+    architectureHighlight: "Compiles JSX templates into normalized HTML for email clients.",
     tags: ["SolidJS", "TypeScript", "JSX", "Compiler", "HTML Email"],
     githubUrl: "https://github.com/Akin01/solid-email",
     metrics: "16+ Stars // Zero Runtime",
@@ -75,10 +75,10 @@ const projects: Project[] = [
     lang: "TypeScript / Deno",
     stars: 2,
     description: "High-performance RPC framework for Deno. Replaces heavyweight HTTP/JSON overhead with raw persistent TCP streams and MessagePack binary serialization, featuring automatic socket connection pooling and distributed OpenTelemetry tracing.",
-    architectureHighlight: "Sub-2ms median round-trip latency over raw TCP streams with zero-copy packet slicing and distributed tracing instrumentation.",
+    architectureHighlight: "Persistent TCP streams, MessagePack serialization, connection pooling, and OpenTelemetry tracing.",
     tags: ["Deno", "TCP Transport", "MessagePack", "OpenTelemetry", "RPC"],
     githubUrl: "https://github.com/Akin01/fastrpc",
-    metrics: "Raw TCP // MessagePack // Sub-2ms",
+    metrics: "Raw TCP // MessagePack",
     angle: 2.7,
     image: "/readme_fastrpc.webp"
   },
@@ -94,7 +94,7 @@ const projects: Project[] = [
     architectureHighlight: "Low-allocation buffer pipelines and zero-copy byte extraction adhering strictly to RESP3/RESP2 protocol specifications.",
     tags: ["Deno", "JSR", "Redis", "RESP3", "Buffer Pipeline", "Connection Pool"],
     githubUrl: "https://github.com/Akin01/deno-redis",
-    metrics: "Published on JSR // 0 Allocs",
+    metrics: "Published on JSR // Connection Pooling",
     angle: -3.4,
     image: "/readme_deno_redis.webp"
   },
@@ -121,8 +121,8 @@ const projects: Project[] = [
     badgeType: "production",
     category: "saas",
     lang: "TypeScript / SQL",
-    description: "Full-scale veterinary clinic management SaaS in Indonesia built with Astro, TypeScript, and SQL. Integrates electronic medical records (EMR), point-of-sale cashiering, multi-location inventory, staff scheduling, and real-time financial reporting.",
-    architectureHighlight: "High-velocity Astro + TypeScript architecture delivering lightning-fast page transitions with strict multi-tenant relational data integrity.",
+    description: "Veterinary clinic management software in Indonesia built with Astro, TypeScript, and SQL. Includes medical records, point of sale, inventory, staff scheduling, and financial reporting.",
+    architectureHighlight: "Astro and TypeScript application with multi-tenant relational data.",
     tags: ["Astro", "TypeScript", "SQL", "SaaS", "EMR", "Financial Reports"],
     liveUrl: "https://petdata.id",
     metrics: "Live Commercial Clinics SaaS",
@@ -137,7 +137,7 @@ const projects: Project[] = [
     category: "saas",
     lang: "SolidJS / Cloudflare",
     description: "Real-time crypto intelligence dashboard featuring live Binance WebSocket streams, sentiment heatmaps, and financial analytics deployed entirely on Cloudflare Workers and D1 database at the edge.",
-    architectureHighlight: "Zero-lag reactive DOM rendering using SolidJS paired with Cloudflare edge Workers and real-time Binance WebSocket streaming feeds.",
+    architectureHighlight: "SolidJS renders data from Binance WebSocket feeds, with Cloudflare Workers and D1 at the edge.",
     tags: ["SolidJS", "Cloudflare Workers", "Cloudflare D1", "WebSockets", "TanStack"],
     liveUrl: "https://frac.run",
     metrics: "Real-Time WebSocket Streams",
@@ -151,10 +151,10 @@ const projects: Project[] = [
     badgeType: "production",
     category: "systems",
     lang: "Node.js / MySQL / Redis",
-    description: "Enterprise Knowledge Management System (KMS) SaaS platform for PT Pelindo partners. Conducted query plan analysis (EXPLAIN), strategic index structuring, and in-memory algorithm restructuring to eliminate heavy peak bottlenecks.",
-    architectureHighlight: "Sub-second query latencies achieved on multi-million row datasets via MySQL EXPLAIN execution plan tuning and distributed Redis caching.",
+    description: "Knowledge management platform for PT Pelindo partners. Analyzed query plans, adjusted indexes, and restructured in-memory algorithms to address bottlenecks.",
+    architectureHighlight: "MySQL EXPLAIN, index tuning, and Redis caching for database queries.",
     tags: ["MySQL EXPLAIN", "Redis Caching", "REST API", "Enterprise KMS"],
-    metrics: "Sub-second Latency // MySQL Tuning",
+    metrics: "MySQL Tuning // Redis",
     angle: 2.4,
     image: "/project_portaverse.webp",
     liveUrl: "https://portaverse.pelindo.co.id/login"
@@ -165,21 +165,17 @@ const projects: Project[] = [
 <section class="py-20 bg-[#07080d] border-b border-[#202534] overflow-x-clip" id="projects">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
-    <!-- Section Header (Prefix title only, no big title, no divider) -->
     <div class="mb-8">
       <h2 class="font-mono text-xs sm:text-sm text-cyan-400 tracking-widest font-semibold uppercase">
         // PINNED PROJECTS & DELIVERABLES
       </h2>
     </div>
 
-    <!-- Stage Grid: Centered by default; on desktop, moves to lg:col-span-5 and opens unbordered details on lg:col-span-7 -->
     <div class="magic-deck-container relative w-full py-6" id="projects-stage-wrapper">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" id="stage-grid">
         
-        <!-- Left: The Card Stack Column (lg:col-span-12 by default, moves to lg:col-span-5 on desktop click) -->
         <div id="deck-column" class="lg:col-span-12 flex flex-col items-center">
           
-          <!-- 3-Stack Card Deck Container -->
           <div class="relative w-full max-w-xl sm:max-w-2xl h-122.5 sm:h-127.5 flex items-center justify-center [touch-action:pan-y]" id="card-deck">
             {projects.map((proj, idx) => {
               const badgeColor = proj.badgeType === 'org' 
@@ -377,11 +373,11 @@ const projects: Project[] = [
       badge: "PRODUCTION // GOV PLATFORM",
       badgeType: "production",
       lang: "TypeScript / WebGL",
-      description: "Spatial analytics platform for real-time flood monitoring and disaster response for Aceh Province. Engineered optimistic rendering by moving heavy spatial geo-computation to Web Workers and rendering dynamic inundation vectors via WebGL at 60 FPS.",
-      architectureHighlight: "Zero DOM jank: CPU-intensive topological polygons calculated in background Web Workers while MapLibre GL renders at a steady 60 FPS.",
+      description: "Flood monitoring and disaster response platform for Aceh Province. Spatial calculations run in Web Workers, with inundation data rendered using WebGL.",
+      architectureHighlight: "MapLibre GL renders flood data while Web Workers handle spatial calculations.",
       tags: ["MapLibre GL", "WebGL", "Web Workers", "Spatial Analytics", "WebSockets"],
       liveUrl: "https://tanggapi.acehprov.go.id",
-      metrics: "60 FPS WebGL // Real-Time Alert"
+      metrics: "WebGL // Real-Time Alerts"
     },
     {
       id: "solid-email",
@@ -390,8 +386,8 @@ const projects: Project[] = [
       badgeType: "pinned",
       lang: "TypeScript",
       stars: 16,
-      description: "High-performance JSX email template engine for the SolidJS ecosystem. Engineered for ultra-fast compilation speeds and bulletproof cross-client rendering consistency across Outlook, Gmail, Apple Mail, and mobile clients.",
-      architectureHighlight: "Zero-runtime JSX template compilation generating normalized HTML compliant with fragile legacy email rendering engines.",
+      description: "JSX email template engine for SolidJS, generating HTML for email clients including Outlook, Gmail, and Apple Mail.",
+      architectureHighlight: "Compiles JSX templates into normalized HTML for email clients.",
       tags: ["SolidJS", "TypeScript", "JSX", "Compiler", "HTML Email"],
       githubUrl: "https://github.com/Akin01/solid-email",
       metrics: "16+ Stars // Zero Runtime"
@@ -404,10 +400,10 @@ const projects: Project[] = [
       lang: "TypeScript / Deno",
       stars: 2,
       description: "High-performance RPC framework for Deno. Replaces heavyweight HTTP/JSON overhead with raw persistent TCP streams and MessagePack binary serialization, featuring automatic socket connection pooling and distributed OpenTelemetry tracing.",
-      architectureHighlight: "Sub-2ms median round-trip latency over raw TCP streams with zero-copy packet slicing and distributed tracing instrumentation.",
+      architectureHighlight: "Persistent TCP streams, MessagePack serialization, connection pooling, and OpenTelemetry tracing.",
       tags: ["Deno", "TCP Transport", "MessagePack", "OpenTelemetry", "RPC"],
       githubUrl: "https://github.com/Akin01/fastrpc",
-      metrics: "Raw TCP // MessagePack // Sub-2ms"
+      metrics: "Raw TCP // MessagePack"
     },
     {
       id: "deno-redis",
@@ -420,7 +416,7 @@ const projects: Project[] = [
       architectureHighlight: "Low-allocation buffer pipelines and zero-copy byte extraction adhering strictly to RESP3/RESP2 protocol specifications.",
       tags: ["Deno", "JSR", "Redis", "RESP3", "Buffer Pipeline", "Connection Pool"],
       githubUrl: "https://github.com/Akin01/deno-redis",
-      metrics: "Published on JSR // 0 Allocs"
+      metrics: "Published on JSR // Connection Pooling"
     },
     {
       id: "markov-rs",
@@ -441,8 +437,8 @@ const projects: Project[] = [
       badge: "COMMERCIAL SAAS // PRODUCTION",
       badgeType: "production",
       lang: "TypeScript / SQL",
-      description: "Full-scale veterinary clinic management SaaS in Indonesia built with Astro, TypeScript, and SQL. Integrates electronic medical records (EMR), point-of-sale cashiering, multi-location inventory, staff scheduling, and real-time financial reporting.",
-      architectureHighlight: "High-velocity Astro + TypeScript architecture delivering lightning-fast page transitions with strict multi-tenant relational data integrity.",
+      description: "Veterinary clinic management software in Indonesia built with Astro, TypeScript, and SQL. Includes medical records, point of sale, inventory, staff scheduling, and financial reporting.",
+      architectureHighlight: "Astro and TypeScript application with multi-tenant relational data.",
       tags: ["Astro", "TypeScript", "SQL", "SaaS", "EMR", "Financial Reports"],
       liveUrl: "https://petdata.id",
       metrics: "Live Commercial Clinics SaaS"
@@ -454,7 +450,7 @@ const projects: Project[] = [
       badgeType: "production",
       lang: "SolidJS / Cloudflare",
       description: "Real-time crypto intelligence dashboard featuring live Binance WebSocket streams, sentiment heatmaps, and financial analytics deployed entirely on Cloudflare Workers and D1 database at the edge.",
-      architectureHighlight: "Zero-lag reactive DOM rendering using SolidJS paired with Cloudflare edge Workers and real-time Binance WebSocket streaming feeds.",
+      architectureHighlight: "SolidJS renders data from Binance WebSocket feeds, with Cloudflare Workers and D1 at the edge.",
       tags: ["SolidJS", "Cloudflare Workers", "Cloudflare D1", "WebSockets", "TanStack"],
       liveUrl: "https://frac.run",
       metrics: "Real-Time WebSocket Streams"
@@ -465,10 +461,10 @@ const projects: Project[] = [
       badge: "ENTERPRISE BACKEND // OPTIMIZATION",
       badgeType: "production",
       lang: "Node.js / MySQL / Redis",
-      description: "Enterprise Knowledge Management System (KMS) SaaS platform for PT Pelindo partners. Conducted query plan analysis (EXPLAIN), strategic index structuring, and in-memory algorithm restructuring to eliminate heavy peak bottlenecks.",
-      architectureHighlight: "Sub-second query latencies achieved on multi-million row datasets via MySQL EXPLAIN execution plan tuning and distributed Redis caching.",
+      description: "Knowledge management platform for PT Pelindo partners. Analyzed query plans, adjusted indexes, and restructured in-memory algorithms to address bottlenecks.",
+      architectureHighlight: "MySQL EXPLAIN, index tuning, and Redis caching for database queries.",
       tags: ["MySQL EXPLAIN", "Redis Caching", "REST API", "Enterprise KMS"],
-      metrics: "Sub-second Latency // MySQL Tuning",
+      metrics: "MySQL Tuning // Redis",
       liveUrl: "https://portaverse.pelindo.co.id/login"
     }
   ];

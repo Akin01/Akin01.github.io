@@ -5,10 +5,10 @@ const stories = [
   {
     id: "systems",
     tabLabel: "// DISTRIBUTED PROTOCOLS",
-    headline: "Eliminating serialization bottlenecks: shifting from HTTP/JSON to raw TCP and binary framing.",
-    challenge: "High-concurrency microservices choke under JSON stringification overhead and verbose HTTP headers. Standard runtimes suffer from frequent garbage collection pauses under tens of thousands of continuous socket streams.",
-    solution: "Engineered fastrpc and deno-redis around raw persistent TCP streams and low-allocation buffer pipelines. Replacing JSON with MessagePack compressed binary payloads by over 60%, while zero-copy byte slicing eliminated heap churn.",
-    impact: "< 1.84ms median RPC latency, zero heap buffer allocations per Redis command on JSR, and built-in OpenTelemetry distributed tracing.",
+    headline: "Building TCP services with binary serialization.",
+    challenge: "High-concurrency services need to manage serialization, connections, and buffer allocation.",
+    solution: "Built fastrpc and deno-redis with persistent TCP connections and low-allocation buffer handling. fastrpc uses MessagePack and includes OpenTelemetry tracing.",
+    impact: "The projects provide a Deno RPC framework and a typed Redis client.",
     projects: [
       { name: "fastrpc", type: "Raw TCP RPC Framework", link: "https://github.com/Akin01/fastrpc" },
       { name: "deno-redis", type: "JSR-Published Typed Client", link: "https://github.com/Akin01/deno-redis" }
@@ -19,10 +19,10 @@ const stories = [
   {
     id: "ai",
     tabLabel: "// PRODUCTION AI & RAG",
-    headline: "Bridging ML research to production: deploying generative models that pass strict ESG compliance.",
-    challenge: "Enterprise sustainability documentation and environmental risk forecasting cannot tolerate hallucinations, schema drift, or non-deterministic outputs during mission-critical regulatory audits.",
-    solution: "At RIMM Sustainability (Singapore), architected end-to-end LLM data generation and prompt evaluation pipelines on Google Cloud Platform with strict automated schema validation. For pfrsim, integrated PyTorch LSTM forecasting models inside a native desktop app for environmental disaster prevention.",
-    impact: "Dramatically cut manual ESG documentation turnarounds, achieved 100% structured JSON fidelity, and delivered real-time 3D peatland moisture forecasting.",
+    headline: "Building AI tools for documentation and forecasting.",
+    challenge: "Generated sustainability documentation needs validation, and peatland forecasting needs a way to present model output.",
+    solution: "At RIMM Sustainability, built LLM data generation and evaluation pipelines on Google Cloud with schema validation. For pfrsim, integrated LSTM forecasting into a desktop application.",
+    impact: "The work includes automated document checks and 3D peatland moisture forecasts.",
     projects: [
       { name: "pfrsim (Tauri v2)", type: "Peatland Fire Simulator", link: "https://github.com/Akin01/pfrsim" },
       { name: "RIMM Sustainability", type: "ESG AI Platform (Singapore)", link: "https://rimm.io" }
@@ -32,11 +32,11 @@ const stories = [
   },
   {
     id: "spatial",
-    tabLabel: "// 60 FPS SPATIAL WEBGL",
-    headline: "Conquering the browser main thread: offloading heavy spatial geo-computation to Web Workers.",
-    challenge: "Rendering dynamic flood inundation polygons for Aceh Province disaster response caused catastrophic DOM jank and dropped frame rates when computing complex spatial topologies on the main UI thread.",
-    solution: "Led engineering at Insightful Data Indonesia to decouple CPU-intensive spatial math into dedicated Web Workers, transferring pre-computed geometry buffers directly to MapLibre GL hardware-accelerated via WebGL on the GPU.",
-    impact: "Constant 60 FPS rendering under heavy spatial compute load, optimistic rendering with zero frame stutter, and sub-second citizen emergency coordination.",
+    tabLabel: "// SPATIAL WEBGL",
+    headline: "Moving spatial calculations off the browser main thread.",
+    challenge: "Flood monitoring requires rendering inundation polygons while processing spatial data.",
+    solution: "Led engineering at Insightful Data Indonesia to move spatial calculations into Web Workers and render geometry with MapLibre GL and WebGL.",
+    impact: "Tanggapi Aceh brings flood monitoring data into a spatial dashboard.",
     projects: [
       { name: "Tanggapi Aceh (Live)", type: "Provincial Flood Platform", link: "https://tanggapi.acehprov.go.id" },
       { name: "Frac.run", type: "Real-Time WebSocket Intelligence", link: "https://frac.run" }
@@ -129,7 +129,7 @@ const stories = [
                   <!-- Step 2: The Breakthrough (Minimalist thinking directly after title) -->
                   <div class="space-y-1.5 timeline-step" data-step="1">
                     <div class="timeline-title font-mono text-xs font-bold text-cyan-400 flex items-center opacity-0 translate-y-1 transition-all duration-300">
-                      <span>// ARCHITECTURAL BREAKTHROUGH</span>
+                      <span>// APPROACH</span>
                       <span class="thinking-indicator-1 hidden items-center gap-1.5 font-mono text-xs text-cyan-400 font-normal ml-2.5">
                         <span class="inline-block animate-spin font-bold">⠋</span>
                         <span class="text-slate-400 text-[11px]">thinking...</span>
@@ -141,7 +141,7 @@ const stories = [
                   <!-- Step 3: Measured Impact (Minimalist thinking directly after title) -->
                   <div class="space-y-1.5 timeline-step" data-step="2">
                     <div class="timeline-title font-mono text-xs font-bold text-emerald-400 flex items-center opacity-0 translate-y-1 transition-all duration-300">
-                      <span>// MEASURED IMPACT</span>
+                      <span>// RESULT</span>
                       <span class="thinking-indicator-2 hidden items-center gap-1.5 font-mono text-xs text-emerald-400 font-normal ml-2.5">
                         <span class="inline-block animate-spin font-bold">⠋</span>
                         <span class="text-slate-400 text-[11px]">thinking...</span>
@@ -189,7 +189,7 @@ const stories = [
                         <span class="w-2.5 h-2.5 bg-rose-500 inline-block"></span>
                         <span class="w-2.5 h-2.5 bg-amber-500 inline-block"></span>
                         <span class="w-2.5 h-2.5 bg-emerald-500 inline-block"></span>
-                        <span class="ml-2 font-bold text-slate-200">fastrpc_runtime.rs // zero-alloc</span>
+                        <span class="ml-2 font-bold text-slate-200">TCP + MessagePack // overview</span>
                       </div>
                       <div class="flex items-center gap-1.5 text-cyan-400 font-bold">
                         <span class="w-1.5 h-1.5 bg-cyan-400"></span>
@@ -198,23 +198,20 @@ const stories = [
                     </div>
 
                     <div class="p-4 sm:p-5 text-slate-300 leading-relaxed text-[11px] sm:text-xs overflow-x-auto bg-[#080a10]">
-                      <pre><span class="text-slate-500">// raw TCP non-blocking stream + zero-copy buffer slicing</span>
-<span class="text-rose-400 font-bold">let</span> mut stream = TcpStream::connect(addr).<span class="text-rose-400">await</span>?;
-<span class="text-rose-400 font-bold">let</span> buffer = buffer_pool.acquire_zero_copy();
+                      <pre><span class="text-slate-500">// fastrpc</span>
+Persistent TCP connections
+MessagePack serialization
+Connection pooling
+OpenTelemetry tracing
 
-<span class="text-slate-500">// MessagePack binary framing: eliminates JSON stringify overhead</span>
-<span class="text-rose-400 font-bold">let</span> payload = rmp_serde::to_vec_named(&amp;req)?;
-stream.write_all(&amp;payload).<span class="text-rose-400">await</span>?;
-
-<span class="text-slate-500">// Socket ping round-trip benchmarking</span>
-<span class="text-cyan-400 font-bold">METRIC</span> fastrpc median round-trip: 1.84ms
-<span class="text-cyan-400 font-bold">METRIC</span> Redis pipeline buffer allocs: 0 bytes/op (JSR @akin01/deno-redis)
-<span class="text-emerald-400 font-bold">STATUS</span> Zero GC pauses under 25k concurrent stream descriptors</pre>
+<span class="text-slate-500">// deno-redis</span>
+Typed Redis client for Deno
+Buffer handling and connection pooling</pre>
                     </div>
 
                     <div class="px-4 py-2 bg-[#0d1017] border-t border-[#222738] flex items-center justify-between text-[10px] text-slate-400">
-                      <span>TCP PROTOCOL BENCHMARK</span>
-                      <span class="text-emerald-400 font-bold">&lt; 1.84ms P99 LATENCY</span>
+                      <span>PROTOCOLS</span>
+                      <span class="text-emerald-400 font-bold">TCP • MESSAGEPACK</span>
                     </div>
                   </div>
                 )}
@@ -241,11 +238,11 @@ stream.write_all(&amp;payload).<span class="text-rose-400">await</span>?;
                     <!-- Pipeline Step 3 -->
                     <div class="p-3 bg-[#080a10] border border-[#1d2230] space-y-1">
                       <div class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">// 03. Automated Schema Verification</div>
-                      <div class="text-slate-300 text-[11px]">Strict JSON Schema validation: 100% adherence to ESG regulatory standards</div>
+                      <div class="text-slate-300 text-[11px]">JSON Schema validation for generated documentation</div>
                     </div>
 
                     <div class="p-2.5 bg-[#101420] border border-[#222b40] flex items-center justify-between text-[11px]">
-                      <span class="text-slate-300 font-bold">pfrsim tensor output: [1, 12, 64, 64]</span>
+                      <span class="text-slate-300 font-bold">pfrsim: peatland moisture forecasting</span>
                       <span class="text-cyan-400 font-bold">LSTM INFERENCE READY</span>
                     </div>
                   </div>
@@ -268,7 +265,7 @@ stream.write_all(&amp;payload).<span class="text-rose-400">await</span>?;
 
                     <div class="px-2 py-1 flex items-center justify-between font-mono text-[10px] text-slate-400">
                       <span class="text-slate-300">TANGGAPI.ACEHPROV.GO.ID</span>
-                      <span class="text-emerald-400 font-bold">60 FPS WEBGL • WEB WORKERS</span>
+                      <span class="text-emerald-400 font-bold">WEBGL • WEB WORKERS</span>
                     </div>
                   </div>
                 )}
